@@ -1,0 +1,42 @@
+name: Deploy laqta-links to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip site files
+        run: |
+          mkdir -p _site _unzipped
+          unzip -o laqta-links.zip -d _unzipped
+          INDEX=$(find _unzipped -name index.html -printf '%d %p\n' | sort -n | head -1 | cut -d' ' -f2-)
+          echo "Found index: $INDEX"
+          if [ -z "$INDEX" ]; then echo "index.html not found in ZIP"; find _unzipped -type f | head -100; exit 1; fi
+          SRC=$(dirname "$INDEX")
+          cp -a "$SRC"/. _site/
+          ls -la _site
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
