@@ -31,6 +31,10 @@ jobs:
           if [ -z "$INDEX" ]; then echo "index.html not found in ZIP"; find _unzipped -type f | head -100; exit 1; fi
           SRC=$(dirname "$INDEX")
           cp -a "$SRC"/. _site/
+          cp index.html _site/index.html
+          cp brochure.pdf _site/brochure.pdf
+          cp page-5.jpg _site/page-5.jpg
+          
           ls -la _site
       - uses: actions/configure-pages@v5
         with:
