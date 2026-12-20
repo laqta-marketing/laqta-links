@@ -33,8 +33,12 @@ jobs:
           cp -a "$SRC"/. _site/
           cp index.html _site/index.html
           cp brochure.pdf _site/brochure.pdf
+          cp logo.jpg _site/logo.jpg
+          cp page-1.jpg _site/page-1.jpg
+          cp page-2.jpg _site/page-2.jpg
+          cp page-3.jpg _site/page-3.jpg
+          cp page-4.jpg _site/page-4.jpg
           cp page-5.jpg _site/page-5.jpg
-          
           ls -la _site
       - uses: actions/configure-pages@v5
         with:
