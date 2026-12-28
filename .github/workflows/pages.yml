@@ -39,6 +39,7 @@ jobs:
           cp page-3.jpg _site/page-3.jpg
           cp page-4.jpg _site/page-4.jpg
           cp page-5.jpg _site/page-5.jpg
+          cp -r store _site/store
           ls -la _site
       - uses: actions/configure-pages@v5
         with:
